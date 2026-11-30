@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -27,61 +26,61 @@
         box-sizing: border-box;
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       body {
         margin: 0;
-
         min-height: 100vh;
         min-height: 100dvh;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
 
         background: var(--color-bg);
         color: var(--color-text);
 
         font-family: system-ui, sans-serif;
 
-        padding-top: calc(16px + env(safe-area-inset-top, 0px));
-
-        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-
-        padding-left: calc(16px + env(safe-area-inset-left, 0px));
-
-        padding-right: calc(16px + env(safe-area-inset-right, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
       }
 
-      main {
+      .pantalla-offline {
+        min-height: 100dvh;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 16px;
+      }
+
+      .offline-contenido {
         width: 100%;
-        min-width: 0;
-        max-width: 440px;
+        max-width: 480px;
 
         text-align: center;
         overflow-wrap: anywhere;
       }
 
       .logo {
-        width: 80px;
-        height: 80px;
+        width: 90px;
+        height: 90px;
 
         border-radius: 20px;
-
         margin-bottom: 16px;
       }
 
       h1 {
-        color: var(--color-purple);
-
-        font-size: 24px;
-
         margin: 0 0 16px;
+        color: var(--color-purple);
+        font-size: 26px;
+        overflow-wrap: anywhere;
       }
 
       p {
-        font-size: 15px;
         line-height: 1.6;
-
-        margin-bottom: 24px;
       }
 
       .acciones {
@@ -89,27 +88,28 @@
         flex-direction: column;
 
         gap: 12px;
+        margin-top: 24px;
       }
 
       button,
-      a {
+      .boton {
         display: inline-flex;
-        justify-content: center;
         align-items: center;
+        justify-content: center;
 
-        min-height: 44px;
         width: 100%;
+        min-height: 44px;
 
         padding: 14px 20px;
 
         border-radius: 8px;
+        border: 1px solid var(--color-gold);
 
         font: inherit;
-        font-size: 15px;
         font-weight: bold;
 
-        text-align: center;
         text-decoration: none;
+        text-align: center;
 
         cursor: pointer;
       }
@@ -117,15 +117,19 @@
       button {
         background: var(--color-purple);
         color: white;
-
-        border: 1px solid var(--color-purple);
       }
 
-      a {
+      .boton {
         background: white;
         color: var(--color-purple);
+      }
 
-        border: 1px solid var(--color-gold);
+      button:disabled {
+        background: #eeeeee;
+        color: #777777;
+        border-color: #dddddd;
+
+        cursor: not-allowed;
       }
 
       button:focus-visible,
@@ -136,140 +140,482 @@
 
       .nota {
         font-size: 13px;
-
         margin-top: 24px;
-        margin-bottom: 0;
+      }
+
+      /* Página parcial del producto */
+
+      .topbar {
+        background: var(--color-purple);
+        color: white;
+
+        padding: 18px 16px;
+
+        border-bottom: 2px solid var(--color-gold);
+      }
+
+      .topbar-contenido {
+        max-width: 1440px;
+        margin: auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 16px;
+      }
+
+      .marca {
+        color: white;
+        text-decoration: none;
+
+        font-size: 28px;
+        font-weight: 900;
+      }
+
+      .volver {
+        color: white;
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      .aviso {
+        background: #fff4d9;
+        color: #805500;
+
+        padding: 12px 16px;
+
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .producto {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+        max-width: 1200px;
+        margin: 0 auto;
+
+        padding: 24px 16px;
+      }
+
+      .imagen-contenedor {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        aspect-ratio: 1;
+
+        border: 1px solid rgba(201, 162, 75, 0.4);
+        border-radius: 12px;
+
+        overflow: hidden;
+      }
+
+      .producto-imagen {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+      }
+
+      .imagen-alternativa {
+        padding: 24px;
+
+        text-align: center;
+        color: #777777;
+      }
+
+      .imagen-alternativa img {
+        display: block;
+
+        width: 80px;
+        height: 80px;
+
+        margin: 0 auto 16px;
+
+        border-radius: 16px;
+      }
+
+      .informacion {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .producto-nombre {
+        font-size: 28px;
+        color: var(--color-text);
+      }
+
+      .precio {
+        font-size: 26px;
+        font-weight: bold;
+
+        color: var(--color-purple);
+
+        margin: 0;
+      }
+
+      .precio-nota {
+        color: #777777;
+        font-size: 13px;
+
+        margin-top: 6px;
+      }
+
+      .dato {
+        border-top: 1px solid #eeeeee;
+
+        padding: 16px 0;
+      }
+
+      .dato h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+
+      .dato p {
+        font-size: 14px;
+        color: #777777;
+
+        margin: 0;
+      }
+
+      .producto-acciones {
+        display: flex;
+        flex-direction: column;
+
+        gap: 12px;
+        margin-top: 16px;
       }
 
       @media (min-width: 360px) {
-        .logo {
-          width: 90px;
-          height: 90px;
-        }
-
-        h1 {
-          font-size: 26px;
+        .producto {
+          padding: 24px 16px;
         }
       }
 
       @media (min-width: 768px) {
-        .logo {
-          width: 100px;
-          height: 100px;
+        .producto {
+          grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
 
-          margin-bottom: 24px;
+          align-items: start;
+
+          gap: 40px;
+          padding: 40px 24px;
         }
 
-        h1 {
-          font-size: 28px;
+        .producto-nombre {
+          font-size: 34px;
         }
 
-        p {
-          font-size: 16px;
+        .topbar {
+          padding: 18px 24px;
         }
       }
 
       @media (min-width: 1200px) {
-        main {
-          max-width: 480px;
+        .producto {
+          gap: 56px;
+          padding: 48px 32px;
         }
 
-        h1 {
-          font-size: 32px;
+        .topbar {
+          padding: 18px 32px;
         }
       }
 
       @media (orientation: landscape) and (max-height: 500px) {
-        main {
-          max-width: 600px;
+        .producto {
+          padding: 16px;
+          gap: 20px;
         }
 
         .logo {
           width: 56px;
           height: 56px;
-
-          margin-bottom: 8px;
-        }
-
-        h1 {
-          font-size: 22px;
-          margin-bottom: 8px;
-        }
-
-        p {
-          margin: 8px 0 16px;
-          font-size: 14px;
-        }
-
-        .acciones {
-          flex-direction: row;
-          flex-wrap: wrap;
-        }
-
-        .acciones > * {
-          flex: 1 1 180px;
-        }
-
-        .nota {
-          margin-top: 12px;
         }
       }
     </style>
   </head>
 
   <body>
-    <main>
-      <img class="logo" src="/icons/icon-192.png" alt="ALMĀS" />
+    <!-- Pantalla offline general -->
 
-      <h1 id="titulo">Estás sin conexión</h1>
+    <main id="offline-general" class="pantalla-offline">
+      <div class="offline-contenido">
+        <img class="logo" src="/icons/icon-192.png" alt="ALMĀS" />
 
-      <p id="descripcion">
-        Esta página todavía no está disponible sin internet. Puedes volver al
-        catálogo y consultar los productos que hayas visitado anteriormente.
-      </p>
+        <h1 id="titulo">Estás sin conexión</h1>
 
-      <div class="acciones">
-        <button
-          id="reintentar"
-          type="button"
-          onclick="window.location.reload()"
-        >
-          Reintentar conexión
-        </button>
+        <p id="descripcion">
+          Esta página todavía no está disponible sin internet. Puedes volver al
+          catálogo y consultar los productos cuya información se haya guardado
+          anteriormente.
+        </p>
 
-        <a id="catalogo" href="/"> Volver al catálogo </a>
+        <div class="acciones">
+          <button
+            id="reintentar"
+            type="button"
+            onclick="window.location.reload()"
+          >
+            Reintentar conexión
+          </button>
+
+          <a id="catalogo" class="boton" href="/"> Volver al catálogo </a>
+        </div>
+
+        <p class="nota" id="nota">
+          Necesitas conexión a internet para realizar compras.
+        </p>
       </div>
-
-      <p class="nota" id="nota">
-        Necesitas conexión a internet para realizar compras.
-      </p>
     </main>
 
+    <!-- Página parcial de producto -->
+
+    <div id="offline-producto" hidden>
+      <header class="topbar">
+        <div class="topbar-contenido">
+          <a class="marca" id="marca" href="/"> ALMĀS </a>
+
+          <a class="volver" id="volver" href="/"> Volver al catálogo </a>
+        </div>
+      </header>
+
+      <div class="aviso" id="aviso" role="status">
+        Sin conexión. Mostrando información guardada.
+      </div>
+
+      <main class="producto">
+        <div class="imagen-contenedor">
+          <img id="producto-imagen" class="producto-imagen" alt="" hidden />
+
+          <div id="imagen-alternativa" class="imagen-alternativa">
+            <img src="/icons/icon-192.png" alt="ALMĀS" />
+
+            <span id="imagen-mensaje">
+              Imagen no disponible sin conexión.
+            </span>
+          </div>
+        </div>
+
+        <section class="informacion">
+          <h1 id="producto-nombre" class="producto-nombre"></h1>
+
+          <p id="producto-precio" class="precio"></p>
+
+          <p class="precio-nota" id="precio-nota">
+            Último precio consultado. Puede haber cambiado.
+          </p>
+
+          <div class="dato">
+            <h2 id="descripcion-titulo">Descripción</h2>
+
+            <p id="descripcion-dato">
+              Conéctate a internet para consultar la descripción del producto.
+            </p>
+          </div>
+
+          <div class="dato">
+            <h2 id="stock-titulo">Disponibilidad</h2>
+
+            <p id="stock-dato">
+              No es posible consultar las existencias sin conexión.
+            </p>
+          </div>
+
+          <div class="dato">
+            <h2 id="variantes-titulo">Opciones del producto</h2>
+
+            <p id="variantes-dato">
+              Conéctate a internet para consultar las opciones disponibles, si
+              aplica.
+            </p>
+          </div>
+
+          <div class="producto-acciones">
+            <button id="agregar-carrito" type="button" disabled>
+              Agregar al carrito
+            </button>
+
+            <button
+              id="recargar-producto"
+              type="button"
+              onclick="window.location.reload()"
+            >
+              Reintentar conexión
+            </button>
+          </div>
+
+          <p class="nota" id="compra-nota">
+            Necesitas conexión a internet para consultar toda la información y
+            realizar una compra.
+          </p>
+        </section>
+      </main>
+    </div>
+
     <script>
+      const STORAGE_KEY = "almas-catalogo-offline-v1";
+
       const idioma = /^\/en(?:\/|$)/.test(window.location.pathname)
         ? "en"
         : "es";
 
+      const ingles = idioma === "en";
+      const inicio = ingles ? "/en/" : "/";
+
       document.documentElement.lang = idioma;
 
-      if (idioma === "en") {
+      function texto(id, contenido) {
+        document.getElementById(id).textContent = contenido;
+      }
+
+      ["catalogo", "marca", "volver"].forEach((id) => {
+        document.getElementById(id).href = inicio;
+      });
+
+      if (ingles) {
         document.title = "Offline | ALMĀS";
 
-        document.getElementById("titulo").textContent = "You are offline";
+        texto("titulo", "You are offline");
 
-        document.getElementById("descripcion").textContent =
+        texto(
+          "descripcion",
           "This page is not available offline yet. " +
-          "You can return to the catalog and browse " +
-          "products you have previously visited.";
+            "You can return to the catalog and browse " +
+            "products whose information was previously saved.",
+        );
 
-        document.getElementById("reintentar").textContent = "Retry connection";
+        texto("reintentar", "Retry connection");
+        texto("catalogo", "Back to catalog");
+        texto("volver", "Back to catalog");
 
-        document.getElementById("catalogo").textContent = "Back to catalog";
+        texto("nota", "You need an internet connection to make purchases.");
 
-        document.getElementById("catalogo").href = "/en/";
+        texto("aviso", "You are offline. Showing saved information.");
 
-        document.getElementById("nota").textContent =
-          "You need an internet connection to make purchases.";
+        texto("imagen-mensaje", "Image unavailable offline.");
+
+        texto("precio-nota", "Last viewed price. It may have changed.");
+
+        texto("descripcion-titulo", "Description");
+
+        texto(
+          "descripcion-dato",
+          "Connect to the internet to view the product description.",
+        );
+
+        texto("stock-titulo", "Availability");
+
+        texto("stock-dato", "Stock information is unavailable offline.");
+
+        texto("variantes-titulo", "Product options");
+
+        texto(
+          "variantes-dato",
+          "Connect to the internet to view available options, if applicable.",
+        );
+
+        texto("agregar-carrito", "Add to cart");
+        texto("recargar-producto", "Retry connection");
+
+        texto(
+          "compra-nota",
+          "You need an internet connection to view " +
+            "all product information and make a purchase.",
+        );
+      }
+
+      function obtenerProducto(id) {
+        try {
+          const productos = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "{}",
+          );
+
+          return productos[String(id)] || null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function mostrarImagen(producto) {
+        if (!producto.imagenUrl) return;
+
+        const imagen = document.getElementById("producto-imagen");
+
+        const alternativa = document.getElementById("imagen-alternativa");
+
+        imagen.alt = producto.nombre;
+
+        imagen.onload = () => {
+          imagen.hidden = false;
+          alternativa.hidden = true;
+        };
+
+        imagen.onerror = () => {
+          imagen.hidden = true;
+          alternativa.hidden = false;
+        };
+
+        try {
+          const url = new URL(producto.imagenUrl, window.location.origin);
+
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            imagen.src = url.href;
+          }
+        } catch (error) {
+          imagen.hidden = true;
+          alternativa.hidden = false;
+        }
+      }
+
+      function mostrarProducto(producto) {
+        const precio = Number(producto.precio);
+
+        if (!producto.nombre || !Number.isFinite(precio) || precio < 0) {
+          return;
+        }
+
+        document.title = producto.nombre + " | ALMĀS";
+
+        texto("producto-nombre", producto.nombre);
+
+        texto(
+          "producto-precio",
+          new Intl.NumberFormat(ingles ? "en-US" : "es-MX", {
+            style: "currency",
+            currency: "MXN",
+            currencyDisplay: "code",
+          }).format(precio),
+        );
+
+        document.getElementById("offline-general").hidden = true;
+
+        document.getElementById("offline-producto").hidden = false;
+
+        mostrarImagen(producto);
+      }
+
+      const coincidencia = window.location.pathname.match(
+        /^(?:\/en)?\/producto\/(\d+)\/?$/,
+      );
+
+      if (coincidencia) {
+        const id = Number(coincidencia[1]);
+
+        const producto = obtenerProducto(id);
+
+        if (producto) {
+          mostrarProducto(producto);
+        }
       }
     </script>
   </body>

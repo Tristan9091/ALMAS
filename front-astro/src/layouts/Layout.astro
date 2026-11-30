@@ -109,7 +109,13 @@ const urlEn = getAbsoluteLocaleUrl("en", rutaBase);
         <script>
             import { registerSW } from "virtual:pwa-register";
 
+            import {
+                guardarCatalogoOffline
+            } from "../scripts/catalogoOffline";
+
             registerSW({ immediate: true });
+
+            guardarCatalogoOffline();
         </script>
 
     </body>

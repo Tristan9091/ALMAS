@@ -1,4 +1,3 @@
-
 ---
 import {
     obtenerIdioma,
@@ -29,6 +28,10 @@ const precioFormateado = new Intl.NumberFormat(
 <a
     class="product-card"
     href={rutaLocalizada(`/producto/${id}`, idioma)}
+    data-producto-id={id}
+    data-producto-nombre={nombre}
+    data-producto-precio={precio}
+    data-producto-imagen={imagenUrl || ""}
 >
     <img
         src={
